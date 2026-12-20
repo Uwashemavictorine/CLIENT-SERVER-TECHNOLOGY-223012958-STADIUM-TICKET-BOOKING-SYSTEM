@@ -46,6 +46,7 @@ stadium-booking-mern/
 │   │   └── styles.css
 │   ├── .env.example
 │   └── package.json
+├── .gitignore
 └── README.md
 ```
 
@@ -131,6 +132,8 @@ The frontend runs at `http://localhost:5173`. Its `.env.example` sets `VITE_API_
 4. Fans can select a seat and purchase a ticket. Tickets are linked to a fan, match, and seat.
 
 The database starts empty unless you have already added data. Mongoose creates collections when the application first saves documents: users are created at sign-up, matches and seats by gate staff, and tickets when fans book.
+
+The connected demo database currently contains three fictional fixtures and 30 seats. Fresh deployments are not automatically seeded; gate staff can add matches and seats through the app.
 
 ## Verification
 
