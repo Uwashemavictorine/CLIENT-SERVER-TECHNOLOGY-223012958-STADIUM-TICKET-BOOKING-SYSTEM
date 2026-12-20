@@ -124,6 +124,22 @@ npm run dev
 
 The frontend runs at `http://localhost:5173`. Its `.env.example` sets `VITE_API_URL` to `http://localhost:5000/api`; update it if your API uses a different address, then restart Vite.
 
+## Deploy the backend to Render
+
+The repository includes a [Render Blueprint](https://render.com/docs/blueprint-spec) in `render.yaml`. It creates a Node web service from the `backend` directory, runs `npm ci` and `npm start`, and checks `/api/health`.
+
+1. Push this repository to GitHub.
+2. In Render, choose **New → Blueprint**, connect the stadium ticket booking repository, and deploy the Blueprint.
+3. When prompted, set:
+   - `MONGO_URI`: your MongoDB Atlas connection URI, including the database name.
+   - `CLIENT_URL`: the exact origin of your frontend (for example, `https://your-site.example.com`, with no trailing slash). For local-only testing, use `http://localhost:5173`.
+4. Render generates `JWT_SECRET`. Keep it private; do not copy it into source control.
+5. After deployment, open `https://<your-render-service>.onrender.com/api/health`. A healthy service responds with `{"ok":true}`.
+
+To connect a deployed frontend, set its `VITE_API_URL` to `https://<your-render-service>.onrender.com/api` and redeploy it. Update the backend's `CLIENT_URL` to that frontend's exact origin and redeploy the backend. Ensure your MongoDB Atlas Network Access rules permit connections from the Render service.
+
+The Blueprint uses Render's [Free plan](https://render.com/docs/free) for demo use. Free web services spin down after 15 minutes without traffic, so the first request after inactivity can take about a minute. For production, choose an appropriate paid plan. Atlas must also allow the Render service's outbound IP addresses; check Render's current egress details when configuring Atlas Network Access.
+
 ## First use and database behavior
 
 1. Open `http://localhost:5173` and create an account.
